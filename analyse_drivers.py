@@ -7,4 +7,8 @@ total_drivers = total / 40
 print("Weekly driver-hours needed:", total)
 print("Peak drivers at one time:", peak)
 print("Total drivers needed:", total_drivers)
-    
+
+# "Driver hours alone suggest ~13 full-time drivers, 
+# but the Friday evening peak needs 15 at once, 
+# so the roster must be built around the peak, 
+# not the weekly total."
