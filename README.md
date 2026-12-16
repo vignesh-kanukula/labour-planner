@@ -10,6 +10,12 @@ Made-up data modelled on my store's layout and staffing patterns. The numbers co
 
 2. instore roster peaks at 8 staff per hour on saturday 6-8pm
 
+3. I compared instore staff on the roster with my estimate of staff needed, for every hour of the week (125 hours). The roster is exactly right for 96 hours, over-staffed for 4 and short for 25.
+
+   Thursday to Saturday account for 18 of the 25 short hours. The worst gap is Saturday 9–11pm, when the store is short by 4 people.
+
+   The main cause is shift end times: several evening shifts finish at 9pm while it is still busy, and the night shift only starts at 9pm. Moving two Friday and Saturday 17:00–21:00 shifts to 18:00–22:00 would close most of the gap without adding hours.
+   
 ## How it works
 make_staff.py -- staff.csv (whole staff data)
 make_shifts.py -- shift_patterns.csv (instore shift patterns) 
