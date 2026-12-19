@@ -1,4 +1,4 @@
-day,hour,instore_on_shift
+day,hour,count
 Monday,10,1
 Monday,11,1
 Monday,12,1

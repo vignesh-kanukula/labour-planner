@@ -28,10 +28,10 @@ print(coverage[('Saturday', 18)])   # you predicted 8
 print(coverage['Saturday', 19])
         
 
-rows = [{"day": d, "hour": h, "instore_on_shift": n} for (d, h), n in coverage.items()]
+rows = [{"day": d, "hour": h, "count": n} for (d, h), n in coverage.items()]
 
 with open('data/instore_coverage.csv', 'w', newline='') as file:
-    writer = csv.DictWriter(file, fieldnames=["day", "hour", "instore_on_shift"])
+    writer = csv.DictWriter(file, fieldnames=["day", "hour", "count"])
     writer.writeheader()
     writer.writerows(rows)
 print("Rows written:", len(rows))

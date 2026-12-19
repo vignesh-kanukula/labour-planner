@@ -70,3 +70,15 @@ for key in gaps:
         else:
             under_by_day[day] = 1
 print(under_by_day)
+
+# 5. Why does block 3 use on_shift.get(key, 0) but block 1 doesn't need .get at all?
+#Block 1 writes into the dict: need[key] = 7. Writing never fails. If the key isn't there, Python simply creates it.
+#Block 3 reads from the dict: "what's in on_shift for this key?" Reading a key that doesn't exist crashes.
+#Why it might not exist: the loop goes through the keys of need. If an hour is in need but nobody is rostered then, that key isn't in on_shift. .get(key, 0) means "if it's missing, use 0".
+#That's also why need[key] is safe inside the same loop: you're looping over need's own keys, so they're always there.
+
+#Store version: writing a name on the roster always works. Looking up someone who isn't on the roster gives you nothing, so you need a default ("nobody there = 0").
+# need = {} block → creates new dict from  instore need csv 
+#on_shift = {} block → creates new dict from instore coverage csv 
+#gaps = {} loop → loops over above 2 dicts and gives difference 
+#worst = min(gaps, key=gaps.get) → gives highest gap beteen instore need and coverage 
