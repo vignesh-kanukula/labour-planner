@@ -1,13 +1,13 @@
 import csv
 
 need = {}
-with open('data/instore_need.csv') as file:
+with open('data/instore_need.csv') as file: 
     for row in csv.DictReader(file):
         key = (row['day'], int(row['hour']))
         need[key] = int(row['count'])
 
 on_shift = {}
-with open('data/instore_coverage.csv') as file:
+with open('data/instore_coverage_fix2.csv') as file:
     for row in csv.DictReader(file):
         key = (row['day'], int(row['hour']))
         on_shift[key] = int(row['count'])
@@ -32,6 +32,7 @@ print(gaps[('Friday', 18)])# -1
 worst = min(gaps, key=gaps.get)
 print("Most under-staffed:", worst, gaps[worst])
 
+
 # 2. count under / equal / over
 under = 0
 equal = 0
@@ -45,6 +46,10 @@ for key in gaps:
     else:
         over += 1
 print("Under:", under, "Equal:", equal, "Over:", over)
+
+total_short = -sum(g for g in gaps.values() if g < 0)
+print(f'Staff-hours short: {total_short}')
+
 
 # 3. over-staffed hours per day
 over_by_day = {}
@@ -82,3 +87,11 @@ print(under_by_day)
 #on_shift = {} block → creates new dict from instore coverage csv 
 #gaps = {} loop → loops over above 2 dicts and gives difference 
 #worst = min(gaps, key=gaps.get) → gives highest gap beteen instore need and coverage 
+
+print('Fri 17:', gaps[('Friday', 17)], 'Fri 21:', gaps[('Friday', 21)])
+print('Sat 17:', gaps[('Saturday', 17)], 'Sat 21:', gaps[('Saturday', 21)], 'Sat 22:', gaps[('Saturday', 22)])
+
+# 1. extra person actually fixes 2 hrs on friday and on saturday 3 
+# 2. extra person fills  5 hours 
+# 3. over staffed hours to increased by 2
+# 4. weekly cost could be 150 extra for 2 staff 

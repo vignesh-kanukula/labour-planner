@@ -8,7 +8,7 @@ def hours_covered(start, end):
     else:
         return list(range(start,24)) + list(range(0,end))
 
-with open('data/shift_patterns.csv') as file:
+with open('data/shift_patterns_fix2.csv') as file:
     shifts = list(csv.DictReader(file))
 
 coverage = {}
@@ -30,7 +30,7 @@ print(coverage['Saturday', 19])
 
 rows = [{"day": d, "hour": h, "count": n} for (d, h), n in coverage.items()]
 
-with open('data/instore_coverage.csv', 'w', newline='') as file:
+with open('data/instore_coverage_fix2.csv', 'w', newline='') as file:
     writer = csv.DictWriter(file, fieldnames=["day", "hour", "count"])
     writer.writeheader()
     writer.writerows(rows)

@@ -25,14 +25,46 @@ GROUP BY day
 ORDER BY SUM(count) DESC
 """)
 #Q2. The highest number of drivers needed in any single hour, for each day.
-('Saturday', 17, 13)
-('Saturday', 18, 13)
-('Saturday', 19, 13)
-('Friday', 17, 15)
-('Friday', 18, 15)
-('Friday', 19, 15)
+#('Monday', 18, 5)
+#('Saturday', 17, 13)
+#('Sunday', 17, 9)
+#('Thursday', 18, 6)
+#('Tuesday', 18, 5)
+#('Wednesday', 19, 6)
+#('Friday', 17, 15)
+#one row per day; column = the biggest count in that day; GROUP BY day; no WHERE, no HAVING.run("""
 run("""
-SELECT day, hour , count
+SELECT day , hour , MAX(count) AS need
 FROM drivers_need
-ORDER BY  day DESC
+GROUP BY day
+""")
+
+# Q3: which days have at least one hour needing 10+ drivers?
+# friday 17-15
+# friday 18-15
+# friday 19-15
+# saturday 17-13
+# saturday 18-13
+# saturday 19-13
+# friday 20-11
+# saturday 20-10
+# RESTATE: days with 10 + drivers in each hour, select day hour count where count >= 10
+run("""
+SELECT  DISTINCT day
+FROM drivers_need
+WHERE count >= 10
+""")
+
+run("""
+SELECT day
+FROM drivers_need
+WHERE count >= 10
+GROUP BY day
+""")
+
+run("""
+SELECT  day
+FROM drivers_need
+GROUP BY day
+HAVING MAX(count) >= 10
 """)
