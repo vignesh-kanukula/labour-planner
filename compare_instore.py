@@ -1,5 +1,7 @@
 import csv
 
+SCENARIO = ''        # '' = original roster, '_fix' = fix 1, '_fix2' = fix 2
+
 need = {}
 with open('data/instore_need.csv') as file: 
     for row in csv.DictReader(file):
@@ -7,7 +9,7 @@ with open('data/instore_need.csv') as file:
         need[key] = int(row['count'])
 
 on_shift = {}
-with open('data/instore_coverage_fix2.csv') as file:
+with open(f'data/instore_coverage{SCENARIO}.csv') as file:
     for row in csv.DictReader(file):
         key = (row['day'], int(row['hour']))
         on_shift[key] = int(row['count'])
@@ -22,7 +24,6 @@ print(on_shift[('Saturday', 22)])  # predict: 3
 gaps = {}
 for key in need:
    needed = need[key]
-   staffed = on_shift[key]
    staffed = on_shift.get(key,0)
    gaps[key] = staffed - needed
 
@@ -91,7 +92,10 @@ print(under_by_day)
 print('Fri 17:', gaps[('Friday', 17)], 'Fri 21:', gaps[('Friday', 21)])
 print('Sat 17:', gaps[('Saturday', 17)], 'Sat 21:', gaps[('Saturday', 21)], 'Sat 22:', gaps[('Saturday', 22)])
 
+# Fix 2 predictions (written before running):
 # 1. extra person actually fixes 2 hrs on friday and on saturday 3 
 # 2. extra person fills  5 hours 
-# 3. over staffed hours to increased by 2
+# 3. over staffed hours to reduce to 0
 # 4. weekly cost could be 150 extra for 2 staff 
+# Actual: short hours 25 → 22 (Fri 2, Sat 1), staff-hours short 44 → 35 (9 filled),
+#         over rose 4 → 7, cost 12 h × €15 = €180/week
